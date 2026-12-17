@@ -1521,16 +1521,17 @@ Internet destination
   <div class="diagram-label">AZ-AFFINITY ROUTING · DNS ANSWER SELECTION</div>
   <div class="mermaid" role="img" aria-label="Route 53 checks an AZ-specific record first, then a Zone Group record, a Regional record, and finally Partition or Global fallback before the client connects through normal network routes and security rules.">
 flowchart TD
-  A["Workload in AZ-A asks for a DNS name"] --> B["VPC Resolver identifies the query's AZ"]
-  B --> C{"AZ-specific record available and healthy?"}
-  C -->|Yes| G["Return AZ-A endpoint"]
-  C -->|No / missing| D{"Zone Group record available and healthy?"}
-  D -->|Yes| G
-  D -->|No / missing| E{"Regional record available and healthy?"}
-  E -->|Yes| G
-  E -->|No / missing| F["Use Partition / Global fallback"]
-  F --> G
-  G --> H["Client connects using normal routes and security rules"]
+  A["Workload asks for a DNS name"] --> B["VPC Resolver identifies the query location"]
+  B --> C["Check records from most specific to broadest: AZ → Zone Group → Region → Partition → Global"]
+  C --> D{"Matching record at this level is healthy?"}
+  D -->|Yes| G["Return the first healthy matching record"]
+  D -->|No / missing| E["Continue to the next broader location"]
+  E --> F{"Another matching location record exists?"}
+  F -->|Yes| D
+  F -->|No| H["Return the most-specific matching record even if unhealthy; if none matched, return NODATA"]
+  G --> I["Client connects to the returned endpoint"]
+  H --> I
+  I --> J["Normal routes and security rules still apply"]
   </div>
   <p class="diagram-caption">DNS selects an address. It does not forward application packets or bypass VPC routing and security controls.</p>
   <p class="diagram-fallback" hidden><strong>Fallback view:</strong> The DNS resolver checks the workload's AZ-specific record first, then a Zone Group record, a Regional record, a Partition record, and finally the Global record. It returns the first healthy record at the most specific level available. The client then connects using normal routes and security rules.</p>
