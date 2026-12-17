@@ -1533,6 +1533,7 @@ flowchart TD
   G --> H["Client connects using normal routes and security rules"]
   </div>
   <p class="diagram-caption">DNS selects an address. It does not forward application packets or bypass VPC routing and security controls.</p>
+  <p class="diagram-fallback" hidden><strong>Fallback view:</strong> The DNS resolver checks the workload's AZ-specific record first, then a Zone Group record, a Regional record, a Partition record, and finally the Global record. It returns the first healthy record at the most specific level available. The client then connects using normal routes and security rules.</p>
 </div>
 <p><strong>Important details:</strong> Use an AZ ID such as <code>use1-az1</code>, not an AZ name such as <code>us-east-1a</code>; AZ names can map to different physical zones across AWS accounts. Route 53 knows the query's AZ when the query comes through the VPC Resolver. Queries that do not come through the VPC Resolver—such as public internet DNS queries—match only a <strong>Global</strong> record, so create a Global fallback for a public hosted zone.</p>
 <p>Health-based fallback requires a health check on the record or <strong>Evaluate target health</strong> for an alias record. If every matching record is unhealthy, Route 53 returns the most-specific matching record even though it is unhealthy. AZ-affinity is <strong>DNS answer selection, not access control</strong>: it does not hide an address from other clients or isolate an AZ. After DNS returns an address, normal routing, security groups, NACLs, and application checks still apply.</p>
@@ -2364,6 +2365,20 @@ Use gateway endpoints for S3/DynamoDB, consider interface endpoints for frequent
  window.addEventListener('scroll',setScroll,{passive:true});setScroll();
  backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const n=entry.target.dataset.chapter;navLinks.forEach(a=>a.classList.toggle('active',a.dataset.nav===n));}});},{rootMargin:'-18% 0px -68% 0px',threshold:0});chapters.forEach(c=>obs.observe(c));}
+ // Render Mermaid diagrams after deferred scripts have loaded. Keep a plain-language fallback if the renderer is unavailable.
+ document.addEventListener('DOMContentLoaded',()=>{
+   const diagrams=[...document.querySelectorAll('.mermaid')];
+   if(!diagrams.length)return;
+   const showFallback=()=>{
+     diagrams.forEach(el=>{el.hidden=true;});
+     document.querySelectorAll('.diagram-fallback').forEach(el=>{el.hidden=false;});
+   };
+   if(!window.mermaid){showFallback();return;}
+   try{
+     window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral'});
+     window.mermaid.run({querySelector:'.mermaid'}).catch(showFallback);
+   }catch(error){showFallback();}
+ });
  // Add one-click copy controls to each code sample.
  document.querySelectorAll('.markdown-content pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.style.cssText='position:absolute;top:8px;right:8px;border:1px solid #45617b;background:#1b3a58;color:#d8e7f2;border-radius:6px;padding:4px 8px;font-size:10px;cursor:pointer';pre.appendChild(btn);btn.addEventListener('click',async()=>{const code=pre.querySelector('code');try{await navigator.clipboard.writeText(code?code.innerText:pre.innerText);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200);}catch(e){btn.textContent='Select to copy';}});});
 })();
