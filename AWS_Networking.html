@@ -81,16 +81,16 @@ main{min-width:0}
 .big-idea p{margin:0;color:#294966;font-size:15px;line-height:1.65}
 .learning-card{background:#fbfcfe}
 .example-card{background:#fff8eb;border-color:#f0dfbd}
-.example-card p{margin:0;color:#6d5429;font-size:13px;line-height:1.65}
-.example-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"heading heading" "intro path" "intro steps";gap:8px 20px;align-items:start}
-.example-card .eyebrow{grid-area:heading;margin-bottom:0}
-.example-card>p:not(.example-path-label){grid-area:intro;min-width:0}
-.example-card>p.example-path-label{grid-area:path;margin:0 0 -3px;color:#a0782e;font-size:10px;line-height:1.35;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
-.example-steps{grid-area:steps;counter-reset:example-step;list-style:none;margin:0;padding:0;display:grid;gap:7px;min-width:0}
+.example-card{grid-column:1/-1;display:block;width:100%;min-width:0}
+.example-card .eyebrow{display:block;margin-bottom:9px}
+.example-card>p:not(.example-path-label){display:block;margin:0 0 14px;color:#6d5429;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.example-card>p.example-path-label{display:block;margin:14px 0 9px;color:#a0782e;font-size:10px;line-height:1.4;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.example-steps{display:block;counter-reset:example-step;list-style:none;margin:0;padding:0}
+.example-steps li{counter-increment:example-step;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;margin:0 0 9px;color:#6d5429;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.example-steps li:last-child{margin-bottom:0}
+.example-steps li:before{content:counter(example-step);display:grid;place-items:center;width:21px;height:21px;border-radius:6px;background:#f3e6c9;color:#986d27;font-size:10px;font-weight:850;margin-top:1px}
 .example-card.compact-example{display:block}
-.example-card.compact-example>p{margin:0}
-.example-steps li{counter-increment:example-step;display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;color:#6d5429;font-size:12px;line-height:1.52}
-.example-steps li:before{content:counter(example-step);display:grid;place-items:center;width:21px;height:21px;border-radius:6px;background:#f3e6c9;color:#986d27;font-size:10px;font-weight:850}
+.example-card.compact-example>p{margin:0;color:#6d5429;font-size:13px;line-height:1.65}
 
 .eyebrow{margin-bottom:8px}
 .big-idea .eyebrow{color:#47769e}.learning-card .eyebrow{color:#6e7e91}.example-card .eyebrow{color:#a0782e}.diagram-card .eyebrow{color:#6e7e91}
@@ -155,7 +155,7 @@ main{min-width:0}
 .back-top.show{display:block}
 @media(max-width:1100px){.page-shell{grid-template-columns:255px minmax(0,1fr);gap:20px;padding:18px}.sidebar{padding-right:8px}.hero{padding:38px 34px}.chapter{padding:28px}}
 @media(max-width:820px){.topbar-inner{padding:10px 15px}.menu-toggle{display:inline-flex}.top-meta{display:none}.page-shell{display:block;padding:14px}.sidebar{position:fixed;top:58px;bottom:0;left:0;width:min(320px,88vw);height:auto;z-index:200;background:#f7f9fc;border-right:1px solid var(--line);box-shadow:18px 0 40px rgba(22,44,67,.12);padding:18px;transform:translateX(-110%);transition:transform .2s ease}.sidebar.open{transform:translateX(0)}.hero{padding:34px 26px;border-radius:19px}.chapter{padding:26px 22px}.how-grid{grid-template-columns:1fr 1fr}.overview-card{padding:18px 14px}}
-@media(max-width:560px){.brand{font-size:13px}.brand-mark{width:30px;height:30px}.top-action{padding:7px 9px;font-size:11px}.hero{padding:30px 20px}.hero-subtitle{font-size:14px}.hero-metrics{gap:5px}.metric{padding-left:8px}.metric strong{font-size:18px}.metric span{font-size:9px}.contents-card{padding:19px 17px}.how-grid{grid-template-columns:1fr}.quick-matrix{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-matrix>div:last-child{grid-column:1/-1}.chapter{padding:23px 16px;margin-bottom:17px;border-radius:16px}.example-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "intro" "path" "steps"}.chapter h2{font-size:25px}.teaching-grid{grid-template-columns:1fr}.big-idea,.diagram-card,.knowledge-check{grid-column:1}.learning-card,.example-card{grid-column:1}.diagram-card{overflow-x:auto}.diagram-card svg{min-width:580px}.markdown-content{font-size:13px}.markdown-content table{font-size:11px}.markdown-content th,.markdown-content td{padding:7px 8px}.glossary-tools{align-items:flex-start;flex-direction:column}.glossary-tools input{max-width:none}.chapter-footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.brand{font-size:13px}.brand-mark{width:30px;height:30px}.top-action{padding:7px 9px;font-size:11px}.hero{padding:30px 20px}.hero-subtitle{font-size:14px}.hero-metrics{gap:5px}.metric{padding-left:8px}.metric strong{font-size:18px}.metric span{font-size:9px}.contents-card{padding:19px 17px}.how-grid{grid-template-columns:1fr}.quick-matrix{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-matrix>div:last-child{grid-column:1/-1}.chapter{padding:23px 16px;margin-bottom:17px;border-radius:16px}/* Worked examples use a simple block layout at every screen width. */.chapter h2{font-size:25px}.teaching-grid{grid-template-columns:1fr}.big-idea,.diagram-card,.knowledge-check{grid-column:1}.learning-card,.example-card{grid-column:1}.diagram-card{overflow-x:auto}.diagram-card svg{min-width:580px}.markdown-content{font-size:13px}.markdown-content table{font-size:11px}.markdown-content th,.markdown-content td{padding:7px 8px}.glossary-tools{align-items:flex-start;flex-direction:column}.glossary-tools input{max-width:none}.chapter-footer{align-items:flex-start;flex-direction:column}}
 @media print{body{background:#fff;font-size:11pt}.topbar,.sidebar,.top-progress,.back-top,.search-wrap,.top-action,.menu-toggle{display:none!important}.page-shell{display:block;padding:0;max-width:none}.hero{background:#173d61!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none;border-radius:0;padding:28px}.contents-card,.overview-card,.chapter{box-shadow:none;border:1px solid #ccd5df;break-inside:avoid-page}.chapter{margin:14px 0;padding:22px}.chapter h2{font-size:22pt}.teaching-grid{break-inside:avoid}.knowledge-check{break-inside:avoid}.markdown-content pre{white-space:pre-wrap;word-break:break-word}a{color:inherit;text-decoration:none}.footer{padding:10px}}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
